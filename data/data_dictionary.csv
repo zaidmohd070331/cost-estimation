@@ -1,0 +1,38 @@
+TableName,ColumnName,DataType,KeyType,Description
+DimDate,DateKey,Int64,Primary Key,Date Key.
+DimDate,Date,datetime64[us],Attribute,Date.
+DimDate,Year,int32,Attribute,Year.
+DimDate,Quarter,int32,Attribute,Quarter.
+DimDate,MonthNumber,int32,Attribute,Month Number.
+DimDate,YearMonth,str,Attribute,Year Month.
+DimDate,YearMonthSort,int32,Attribute,Year Month Sort.
+DimDate,DayOfWeek,int32,Attribute,Day Of Week.
+DimDate,IsWeekend,bool,Attribute,Is Weekend.
+DimProduct,ProductID,int64,Primary Key,Product ID.
+DimProduct,ProductCode,str,Attribute,Product Code.
+DimProduct,ProductName,str,Attribute,Product Name.
+DimProduct,ProductFamily,str,Attribute,Product Family.
+DimProduct,StandardUnitCostSAR,float64,Attribute,"Product standard cost per good unit, all elements."
+DimProduct,StandardMinutesPerUnit,int64,Attribute,Standard machine minutes per unit; run time above this is the efficiency variance.
+DimWorkCentre,WorkCentreID,int64,Primary Key,Work Centre ID.
+DimWorkCentre,WorkCentreName,str,Attribute,Work Centre Name.
+DimWorkCentre,WorkCentreType,str,Attribute,Work Centre Type.
+DimShift,ShiftID,int64,Primary Key,Shift ID.
+DimShift,ShiftName,str,Attribute,Shift Name.
+DimShift,ShiftStart,str,Attribute,Shift Start.
+FactProductionOutput,OrderID,int64,Primary Key,Order ID.
+FactProductionOutput,StartDateKey,Int64,Foreign Key,"Order start date, YYYYMMDD. Active reporting date for every production measure."
+FactProductionOutput,DueDateKey,Int64,Foreign Key,Promised completion date. Inactive date role; OnTime compares completion against it.
+FactProductionOutput,CompletionDateKey,Int64,Foreign Key,Actual completion date. Blank for an order still open at 2025-12-31. Inactive date role.
+FactProductionOutput,ProductID,int64,Foreign Key,Product ID.
+FactProductionOutput,WorkCentreID,int64,Foreign Key,Work Centre ID.
+FactProductionOutput,ShiftID,int64,Foreign Key,Shift ID.
+FactProductionOutput,OrderStatus,str,Attribute,Order Status.
+FactProductionOutput,PlannedQty,int64,Attribute,Units the order was released for.
+FactProductionOutput,ProducedQty,int64,Attribute,Good units completed. Zero while the order is open. Planned minus scrap once completed.
+FactProductionOutput,ScrapQty,int64,Attribute,Units scrapped on the order. Counted even while the order is open.
+FactProductionOutput,RunMinutes,int64,Attribute,"Machine run time booked to the order, including the over-standard minutes."
+FactProductionOutput,DowntimeMinutes,int64,Attribute,Unplanned stoppage minutes booked to the order. Zero on most orders.
+FactProductionOutput,StandardCostSAR,float64,Attribute,"ProducedQty x the product standard unit cost. Zero while the order is open. Training measure, not IFRS inventory value."
+FactProductionOutput,ActualCostSAR,float64,Attribute,"Material, labour and overhead actually booked to the order, including open orders."
+FactProductionOutput,OnTime,bool,Attribute,Completed on or before DueDateKey. False for open orders.

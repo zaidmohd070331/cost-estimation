@@ -1,0 +1,11 @@
+WorkCentreID,WorkCentreName,WorkCentreType
+1,Machining 1,Machining
+2,Assembly 1,Assembly
+3,Finishing 1,Finishing
+4,Testing 1,Testing
+5,Packing 1,Packing
+6,Machining 2,Machining
+7,Assembly 2,Assembly
+8,Finishing 2,Finishing
+9,Testing 2,Testing
+10,Packing 2,Packing
