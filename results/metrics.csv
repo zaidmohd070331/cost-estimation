@@ -1,0 +1,9 @@
+Model,Test MAPE (%)
+Rule only,6.21
+Rule x correction factor,4.62
+XGBoost direct,5.31
+XGBoost two-step,4.61
+XGBoost two-step tuned,4.5
+LightGBM direct,5.65
+LightGBM two-step,4.55
+LightGBM two-step tuned,4.49
